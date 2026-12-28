@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semantic Router · 模型路由对比</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#315ff3"/><path d="M8 18h5c6 0 4-9 10-9h4M13 18h14m-14 0c6 0 4 9 10 9h4" stroke="white" stroke-width="2.2" fill="none"/><g fill="white"><circle cx="9" cy="18" r="3"/><circle cx="26" cy="9" r="2.6"/><circle cx="26" cy="18" r="2.6"/><circle cx="26" cy="27" r="2.6"/></g></svg>Semantic Router</div>
+  <nav><button data-page="route" class="active"><i data-i="branch"></i>路由对比</button><button data-page="intent"><i data-i="target"></i>意图识别</button><button data-page="report"><i data-i="chart"></i>测试报告</button></nav>
+  <button id="health" title="查看连接状态"><span class="dot"></span><span id="healthText">正在连接</span><i data-i="down"></i></button>
+</div></header>
+<main class="wrap">
+  <section class="hero"><div><h1 id="heading">模型路由对比</h1><p id="intro">输入同一条请求，对比三个决策模型的路由选择与置信度。</p></div></section>
+  <div id="work">
+    <section class="panel composer">
+      <div class="line"><h2><i data-i="edit"></i>请求输入</h2>
+        <div class="actions"><button id="random"><i data-i="shuffle"></i>换一条</button><span class="separator"></span><button id="samples"><i data-i="book"></i>样例库<i data-i="down"></i></button></div>
+      </div>
+      <div class="field"><textarea id="prompt" maxlength="20000" rows="3" placeholder="输入或粘贴要判别的请求，支持中英文、代码与长文本…" aria-label="请求内容"></textarea>
+        <div class="fieldFoot"><div id="quick"></div><div class="counter"><span id="count"></span><button id="clear" title="清空请求" aria-label="清空请求"><i data-i="trash"></i></button></div></div>
+      </div>
+      <div class="line bottom"><button id="safety"><i data-i="shield"></i><span id="safeText">敏感词检测</span><i data-i="right"></i></button>
+        <div class="actions"><span class="hint">Ctrl + Enter</span><button class="primary" id="run"><i data-i="play"></i><span>开始判别</span></button></div>
+      </div>
+    </section>
+    <div class="resultTitle line"><h2>判别结果 <span id="source"></span></h2><div class="actions"><button id="replay"><i data-i="back"></i>回放原始结果</button><button id="json"><i data-i="code"></i>JSON</button></div></div>
+    <div id="results" aria-live="polite"></div>
+    <div id="footnote"></div>
+  </div>
+  <div id="report" hidden></div>
+  <div id="alert" role="alert"></div>
+</main>
+<dialog id="modal"><div class="line modalHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-i="close"></i></button></div><div id="modalBody"></div></dialog>
+</body></html>
