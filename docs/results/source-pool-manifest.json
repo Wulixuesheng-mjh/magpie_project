@@ -1,0 +1,84 @@
+{
+  "teacher": "vllm-sr/d3-ultra",
+  "teacher_revision": "440be8e8509f157f2cb61950ea412bb3436a4ea6",
+  "teacher_sha256": "a27bdba4013afc615978ac0a53fa35ee8256722e29e275df1a547c8178827316",
+  "teacher_package": "vllm-sr/d3-ultra-FP8",
+  "question_sha256": "20a56b1a871a2afe8e673197528e9590fba34d6f0cafae543b43036d96b20207",
+  "student": "jhu-clsp/mmBERT-base",
+  "student_revision": "c1f0235877cb42fce3ee84258a5206183955b671",
+  "objective": "hard",
+  "seed": 42,
+  "epochs": 3,
+  "effective_batch": 64,
+  "max_length": 256,
+  "fixed_dev_count": 1000,
+  "test_count": 80,
+  "test_sha256": "6e6f394cd07937d5483a2f32899a0d66af52f92bcad505417b8ab9a77cfd9e23",
+  "pool_sha256": "4fefc7459d92f81a1d606f3a1b54b99379729f4e072fcd5063c0a86fdee39d21",
+  "dev_sha256": "d38ee045351d53e945cd50ebe284e4b83383bf06eb2418a9fffd3d3859468e3a",
+  "stack_revision": "62f4c760bc06deff1a9a418e8dd8d539ac76da31",
+  "stack_license": "CC BY-SA 4.0",
+  "infinity_revision": "13aa8cd2da394a26d37c995503fd5db3dcb664f3",
+  "open_code_revision": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+  "majority_chinese_count": 61222,
+  "coig_sha256": "3c013e188bdb2233d1f4fb7913f9476b18d34346bf1cae0d352945b9d1c6b28b",
+  "dedup_filters": {
+    "language_or_length": 2892,
+    "text_filter": 5228,
+    "duplicate": 198319,
+    "benchmark_overlap": 1269
+  },
+  "subsets": {
+    "5000": {
+      "id_sha256": "817dc6aa1b668fa5c458664537493ef8d92b3a7c826d29c32692d81aaa5ec2d7",
+      "sources": {
+        "open_code_en": 1939,
+        "stack_c_translated": 1868,
+        "infinity_zh_developer": 1105,
+        "coig_developer": 88
+      },
+      "tasks": {
+        "implement_or_explain": 4250,
+        "debug": 398,
+        "design": 164,
+        "change": 178,
+        "test": 10
+      },
+      "source_groups": 5000
+    },
+    "20000": {
+      "id_sha256": "c502b4b1a1474b56b5186c6fdab3f34ec6959414642e2a4b0b333b2c50cb71d2",
+      "sources": {
+        "open_code_en": 7756,
+        "stack_c_translated": 7470,
+        "infinity_zh_developer": 4424,
+        "coig_developer": 350
+      },
+      "tasks": {
+        "implement_or_explain": 17001,
+        "debug": 1594,
+        "design": 655,
+        "change": 708,
+        "test": 42
+      },
+      "source_groups": 20000
+    },
+    "100000": {
+      "id_sha256": "96690c1ca21eecc7f0567cd945f811ce6097d8e8a44543b1b6e06ac122ab8cea",
+      "sources": {
+        "open_code_en": 38778,
+        "stack_c_translated": 37353,
+        "infinity_zh_developer": 22117,
+        "coig_developer": 1752
+      },
+      "tasks": {
+        "implement_or_explain": 85005,
+        "debug": 7968,
+        "design": 3276,
+        "change": 3540,
+        "test": 211
+      },
+      "source_groups": 100000
+    }
+  }
+}

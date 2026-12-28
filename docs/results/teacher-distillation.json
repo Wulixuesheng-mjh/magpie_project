@@ -1,0 +1,713 @@
+{
+  "d3_initial": {
+    "base_model": "dmis-lab/UltraBERT-380M",
+    "base_revision": "671a38c087233c0cc72c5bfceea6fffa2822f1db",
+    "teacher": "vllm-sr/d3-ultra",
+    "teacher_revision": "440be8e8509f157f2cb61950ea412bb3436a4ea6",
+    "teacher_package": "vllm-sr/d3-ultra-FP8",
+    "inputs_sha256": "c529708ad0b0d8eaad39f93b494f73d0fffc0bee322c9f54237f25472ff74db6",
+    "labels_sha256": "a0c324800e48734a722d4f5fb7eaa2eb6debfe1474358b07706d515fa3811dee",
+    "num_parameters": 377540611,
+    "batch": 8,
+    "effective_batch": 64,
+    "max_length": 256,
+    "epochs": 3,
+    "seed": 42,
+    "lr": 2e-05,
+    "objective": "KL(teacher || student), T=1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.21.0",
+    "training_rows": 100000,
+    "validation_rows": 1000,
+    "optimizer_steps": 4689,
+    "teacher_counts": {
+      "train": {
+        "fast": 17301,
+        "standard": 74497,
+        "strong": 8202
+      },
+      "validation": {
+        "fast": 160,
+        "standard": 778,
+        "strong": 62
+      }
+    },
+    "validation": {
+      "all": {
+        "count": 1000,
+        "teacher_agreement": 0.867,
+        "majority_baseline": 0.778,
+        "macro_f1": 0.7511202646329465,
+        "teacher_to_student_kl": 0.1063610685155727,
+        "strong_misses": 21,
+        "strong_miss_rate": 0.33870967741935487,
+        "classes": {
+          "fast": {
+            "actual": 160,
+            "predicted": 122,
+            "correct": 96,
+            "precision": 0.7868852459016393,
+            "recall": 0.6,
+            "f1": 0.6808510638297872
+          },
+          "standard": {
+            "actual": 778,
+            "predicted": 815,
+            "correct": 730,
+            "precision": 0.8957055214723927,
+            "recall": 0.9383033419023136,
+            "f1": 0.9165097300690521
+          },
+          "strong": {
+            "actual": 62,
+            "predicted": 63,
+            "correct": 41,
+            "precision": 0.6507936507936508,
+            "recall": 0.6612903225806451,
+            "f1": 0.656
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 96,
+            "standard": 64,
+            "strong": 0
+          },
+          "standard": {
+            "fast": 26,
+            "standard": 730,
+            "strong": 22
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 21,
+            "strong": 41
+          }
+        }
+      },
+      "chinese_source": {
+        "count": 404,
+        "teacher_agreement": 0.8168316831683168,
+        "majority_baseline": 0.6782178217821783,
+        "macro_f1": 0.7684132521767646,
+        "teacher_to_student_kl": 0.1596799079728737,
+        "strong_misses": 11,
+        "strong_miss_rate": 0.2682926829268293,
+        "classes": {
+          "fast": {
+            "actual": 89,
+            "predicted": 82,
+            "correct": 58,
+            "precision": 0.7073170731707317,
+            "recall": 0.651685393258427,
+            "f1": 0.6783625730994152
+          },
+          "standard": {
+            "actual": 274,
+            "predicted": 284,
+            "correct": 242,
+            "precision": 0.852112676056338,
+            "recall": 0.8832116788321168,
+            "f1": 0.8673835125448028
+          },
+          "strong": {
+            "actual": 41,
+            "predicted": 38,
+            "correct": 30,
+            "precision": 0.7894736842105263,
+            "recall": 0.7317073170731707,
+            "f1": 0.759493670886076
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 58,
+            "standard": 31,
+            "strong": 0
+          },
+          "standard": {
+            "fast": 24,
+            "standard": 242,
+            "strong": 8
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 11,
+            "strong": 30
+          }
+        }
+      },
+      "english_source": {
+        "count": 596,
+        "teacher_agreement": 0.9010067114093959,
+        "majority_baseline": 0.8456375838926175,
+        "macro_f1": 0.7019802411106758,
+        "teacher_to_student_kl": 0.07021876794384517,
+        "strong_misses": 10,
+        "strong_miss_rate": 0.47619047619047616,
+        "classes": {
+          "fast": {
+            "actual": 71,
+            "predicted": 40,
+            "correct": 38,
+            "precision": 0.95,
+            "recall": 0.5352112676056338,
+            "f1": 0.6846846846846847
+          },
+          "standard": {
+            "actual": 504,
+            "predicted": 531,
+            "correct": 488,
+            "precision": 0.9190207156308852,
+            "recall": 0.9682539682539683,
+            "f1": 0.9429951690821256
+          },
+          "strong": {
+            "actual": 21,
+            "predicted": 25,
+            "correct": 11,
+            "precision": 0.44,
+            "recall": 0.5238095238095238,
+            "f1": 0.4782608695652174
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 38,
+            "standard": 33,
+            "strong": 0
+          },
+          "standard": {
+            "fast": 2,
+            "standard": 488,
+            "strong": 14
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 10,
+            "strong": 11
+          }
+        }
+      }
+    },
+    "gpu_peak_allocated_bytes": 9757753856,
+    "last_run_seconds": 1912.96
+  },
+  "d3_corrected": {
+    "base_model": "dmis-lab/UltraBERT-380M",
+    "base_revision": "671a38c087233c0cc72c5bfceea6fffa2822f1db",
+    "teacher": "vllm-sr/d3-ultra",
+    "teacher_revision": "440be8e8509f157f2cb61950ea412bb3436a4ea6",
+    "teacher_package": "vllm-sr/d3-ultra-FP8",
+    "inputs_sha256": "c529708ad0b0d8eaad39f93b494f73d0fffc0bee322c9f54237f25472ff74db6",
+    "labels_sha256": "e481f4385c1f44383473097bee4101c54baeb441b2b0077b491973530f290934",
+    "num_parameters": 377540611,
+    "batch": 8,
+    "effective_batch": 64,
+    "max_length": 256,
+    "epochs": 3,
+    "seed": 42,
+    "lr": 2e-05,
+    "objective": "KL(teacher || student), T=1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.21.0",
+    "training_rows": 100000,
+    "validation_rows": 1000,
+    "optimizer_steps": 4689,
+    "teacher_counts": {
+      "train": {
+        "fast": 17303,
+        "standard": 74503,
+        "strong": 8194
+      },
+      "validation": {
+        "fast": 160,
+        "standard": 778,
+        "strong": 62
+      }
+    },
+    "validation": {
+      "all": {
+        "count": 1000,
+        "teacher_agreement": 0.873,
+        "majority_baseline": 0.778,
+        "macro_f1": 0.7601108929167592,
+        "teacher_to_student_kl": 0.1013316990993917,
+        "strong_misses": 24,
+        "strong_miss_rate": 0.3870967741935484,
+        "classes": {
+          "fast": {
+            "actual": 160,
+            "predicted": 135,
+            "correct": 104,
+            "precision": 0.7703703703703704,
+            "recall": 0.65,
+            "f1": 0.7050847457627119
+          },
+          "standard": {
+            "actual": 778,
+            "predicted": 811,
+            "correct": 731,
+            "precision": 0.9013563501849569,
+            "recall": 0.9395886889460154,
+            "f1": 0.920075519194462
+          },
+          "strong": {
+            "actual": 62,
+            "predicted": 54,
+            "correct": 38,
+            "precision": 0.7037037037037037,
+            "recall": 0.6129032258064516,
+            "f1": 0.6551724137931034
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 104,
+            "standard": 56,
+            "strong": 0
+          },
+          "standard": {
+            "fast": 31,
+            "standard": 731,
+            "strong": 16
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 24,
+            "strong": 38
+          }
+        }
+      },
+      "chinese_source": {
+        "count": 404,
+        "teacher_agreement": 0.8118811881188119,
+        "majority_baseline": 0.6782178217821783,
+        "macro_f1": 0.7594878977231918,
+        "teacher_to_student_kl": 0.157331970624054,
+        "strong_misses": 12,
+        "strong_miss_rate": 0.29268292682926833,
+        "classes": {
+          "fast": {
+            "actual": 89,
+            "predicted": 81,
+            "correct": 57,
+            "precision": 0.7037037037037037,
+            "recall": 0.6404494382022472,
+            "f1": 0.6705882352941176
+          },
+          "standard": {
+            "actual": 274,
+            "predicted": 286,
+            "correct": 242,
+            "precision": 0.8461538461538461,
+            "recall": 0.8832116788321168,
+            "f1": 0.8642857142857143
+          },
+          "strong": {
+            "actual": 41,
+            "predicted": 37,
+            "correct": 29,
+            "precision": 0.7837837837837838,
+            "recall": 0.7073170731707317,
+            "f1": 0.7435897435897436
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 57,
+            "standard": 32,
+            "strong": 0
+          },
+          "standard": {
+            "fast": 24,
+            "standard": 242,
+            "strong": 8
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 12,
+            "strong": 29
+          }
+        }
+      },
+      "english_source": {
+        "count": 596,
+        "teacher_agreement": 0.9144295302013423,
+        "majority_baseline": 0.8456375838926175,
+        "macro_f1": 0.7253738427701908,
+        "teacher_to_student_kl": 0.0633717835021374,
+        "strong_misses": 12,
+        "strong_miss_rate": 0.5714285714285714,
+        "classes": {
+          "fast": {
+            "actual": 71,
+            "predicted": 54,
+            "correct": 47,
+            "precision": 0.8703703703703703,
+            "recall": 0.6619718309859155,
+            "f1": 0.752
+          },
+          "standard": {
+            "actual": 504,
+            "predicted": 525,
+            "correct": 489,
+            "precision": 0.9314285714285714,
+            "recall": 0.9702380952380952,
+            "f1": 0.9504373177842566
+          },
+          "strong": {
+            "actual": 21,
+            "predicted": 17,
+            "correct": 9,
+            "precision": 0.5294117647058824,
+            "recall": 0.42857142857142855,
+            "f1": 0.47368421052631576
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 47,
+            "standard": 24,
+            "strong": 0
+          },
+          "standard": {
+            "fast": 7,
+            "standard": 489,
+            "strong": 8
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 12,
+            "strong": 9
+          }
+        }
+      }
+    },
+    "gpu_peak_allocated_bytes": 9757753856,
+    "last_run_seconds": 1917.2
+  },
+  "qwen": {
+    "base_model": "dmis-lab/UltraBERT-380M",
+    "base_revision": "671a38c087233c0cc72c5bfceea6fffa2822f1db",
+    "teacher": "Qwen/Qwen3-4B-Instruct-2507",
+    "teacher_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "teacher_package": "local-bf16-conditional-next-token-abc-v1",
+    "inputs_sha256": "c529708ad0b0d8eaad39f93b494f73d0fffc0bee322c9f54237f25472ff74db6",
+    "labels_sha256": "b25a60ed5c4921f0b76b1b399cc3d0469b4c14135d1ef577dcc397a017cfdc3c",
+    "num_parameters": 377540611,
+    "batch": 8,
+    "effective_batch": 64,
+    "max_length": 256,
+    "epochs": 3,
+    "seed": 42,
+    "lr": 2e-05,
+    "objective": "KL(teacher || student), T=1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.21.0",
+    "training_rows": 100000,
+    "validation_rows": 1000,
+    "optimizer_steps": 4689,
+    "teacher_counts": {
+      "train": {
+        "fast": 48061,
+        "standard": 46258,
+        "strong": 5681
+      },
+      "validation": {
+        "fast": 478,
+        "standard": 457,
+        "strong": 65
+      }
+    },
+    "validation": {
+      "all": {
+        "count": 1000,
+        "teacher_agreement": 0.592,
+        "majority_baseline": 0.478,
+        "macro_f1": 0.5690681057962533,
+        "teacher_to_student_kl": 0.6637384015731513,
+        "strong_misses": 34,
+        "strong_miss_rate": 0.523076923076923,
+        "classes": {
+          "fast": {
+            "actual": 478,
+            "predicted": 296,
+            "correct": 207,
+            "precision": 0.6993243243243243,
+            "recall": 0.4330543933054393,
+            "f1": 0.5348837209302325
+          },
+          "standard": {
+            "actual": 457,
+            "predicted": 653,
+            "correct": 354,
+            "precision": 0.5421133231240429,
+            "recall": 0.774617067833698,
+            "f1": 0.6378378378378379
+          },
+          "strong": {
+            "actual": 65,
+            "predicted": 51,
+            "correct": 31,
+            "precision": 0.6078431372549019,
+            "recall": 0.47692307692307695,
+            "f1": 0.5344827586206896
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 207,
+            "standard": 265,
+            "strong": 6
+          },
+          "standard": {
+            "fast": 89,
+            "standard": 354,
+            "strong": 14
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 34,
+            "strong": 31
+          }
+        }
+      },
+      "chinese_source": {
+        "count": 404,
+        "teacher_agreement": 0.5618811881188119,
+        "majority_baseline": 0.5272277227722773,
+        "macro_f1": 0.5787223572956416,
+        "teacher_to_student_kl": 0.6563363953419767,
+        "strong_misses": 14,
+        "strong_miss_rate": 0.4375,
+        "classes": {
+          "fast": {
+            "actual": 213,
+            "predicted": 191,
+            "correct": 123,
+            "precision": 0.643979057591623,
+            "recall": 0.5774647887323944,
+            "f1": 0.6089108910891089
+          },
+          "standard": {
+            "actual": 159,
+            "predicted": 188,
+            "correct": 86,
+            "precision": 0.4574468085106383,
+            "recall": 0.5408805031446541,
+            "f1": 0.4956772334293948
+          },
+          "strong": {
+            "actual": 32,
+            "predicted": 25,
+            "correct": 18,
+            "precision": 0.72,
+            "recall": 0.5625,
+            "f1": 0.631578947368421
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 123,
+            "standard": 88,
+            "strong": 2
+          },
+          "standard": {
+            "fast": 68,
+            "standard": 86,
+            "strong": 5
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 14,
+            "strong": 18
+          }
+        }
+      },
+      "english_source": {
+        "count": 596,
+        "teacher_agreement": 0.6124161073825504,
+        "majority_baseline": 0.5,
+        "macro_f1": 0.5324073968452759,
+        "teacher_to_student_kl": 0.668755868884216,
+        "strong_misses": 20,
+        "strong_miss_rate": 0.6060606060606061,
+        "classes": {
+          "fast": {
+            "actual": 265,
+            "predicted": 105,
+            "correct": 84,
+            "precision": 0.8,
+            "recall": 0.3169811320754717,
+            "f1": 0.4540540540540541
+          },
+          "standard": {
+            "actual": 298,
+            "predicted": 465,
+            "correct": 268,
+            "precision": 0.5763440860215053,
+            "recall": 0.8993288590604027,
+            "f1": 0.7024901703800787
+          },
+          "strong": {
+            "actual": 33,
+            "predicted": 26,
+            "correct": 13,
+            "precision": 0.5,
+            "recall": 0.3939393939393939,
+            "f1": 0.4406779661016949
+          }
+        },
+        "confusion": {
+          "fast": {
+            "fast": 84,
+            "standard": 177,
+            "strong": 4
+          },
+          "standard": {
+            "fast": 21,
+            "standard": 268,
+            "strong": 9
+          },
+          "strong": {
+            "fast": 0,
+            "standard": 20,
+            "strong": 13
+          }
+        }
+      }
+    },
+    "gpu_peak_allocated_bytes": 9757753856,
+    "last_run_seconds": 1916.37
+  },
+  "same_47_reviewed_requests": {
+    "d3_student": {
+      "correct": 30,
+      "total": 47,
+      "accuracy": 0.6382978723404256,
+      "macro_f1": 0.5592592592592592,
+      "per_route": {
+        "fast": {
+          "correct": 4,
+          "total": 13,
+          "accuracy": 0.3076923076923077
+        },
+        "standard": {
+          "correct": 22,
+          "total": 28,
+          "accuracy": 0.7857142857142857
+        },
+        "strong": {
+          "correct": 4,
+          "total": 6,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "confusion": {
+        "fast": {
+          "fast": 4,
+          "standard": 9,
+          "strong": 0,
+          "no_valid_decision": 0
+        },
+        "standard": {
+          "fast": 0,
+          "standard": 22,
+          "strong": 6,
+          "no_valid_decision": 0
+        },
+        "strong": {
+          "fast": 1,
+          "standard": 1,
+          "strong": 4,
+          "no_valid_decision": 0
+        }
+      },
+      "statuses": {
+        "ok": 47
+      },
+      "strong": {
+        "reference_count": 6,
+        "miss_total": 2,
+        "to_standard": 1,
+        "to_fast": 1,
+        "no_valid_decision": 0,
+        "false_escalations": 6,
+        "non_strong_count": 41
+      }
+    },
+    "qwen_student": {
+      "correct": 31,
+      "total": 47,
+      "accuracy": 0.6595744680851063,
+      "macro_f1": 0.5277898498237481,
+      "per_route": {
+        "fast": {
+          "correct": 8,
+          "total": 13,
+          "accuracy": 0.6153846153846154
+        },
+        "standard": {
+          "correct": 22,
+          "total": 28,
+          "accuracy": 0.7857142857142857
+        },
+        "strong": {
+          "correct": 1,
+          "total": 6,
+          "accuracy": 0.16666666666666666
+        }
+      },
+      "confusion": {
+        "fast": {
+          "fast": 8,
+          "standard": 5,
+          "strong": 0,
+          "no_valid_decision": 0
+        },
+        "standard": {
+          "fast": 4,
+          "standard": 22,
+          "strong": 2,
+          "no_valid_decision": 0
+        },
+        "strong": {
+          "fast": 1,
+          "standard": 4,
+          "strong": 1,
+          "no_valid_decision": 0
+        }
+      },
+      "statuses": {
+        "ok": 47
+      },
+      "strong": {
+        "reference_count": 6,
+        "miss_total": 5,
+        "to_standard": 4,
+        "to_fast": 1,
+        "no_valid_decision": 0,
+        "false_escalations": 2,
+        "non_strong_count": 41
+      }
+    }
+  },
+  "notes": {
+    "teacher_agreement": "Teacher-labeled validation agreement rather than human task accuracy",
+    "human_review": "47 reviewed requests, six strong references",
+    "model_cards": {
+      "d3_student": [
+        "magpie-ultrabert-380m-router",
+        "adf0e973751521a5874d2a0da416747ad4875de3e6d22f96429ef6ecb2211c9a"
+      ],
+      "qwen_student": [
+        "magpie-qwen-ultrabert-380m-router",
+        "214961077e96c3437d57474498d6985c9a0fde04cc4aaeac3b56c0fa130854ea"
+      ]
+    }
+  }
+}
