@@ -6,3 +6,22 @@ data/private/
 outputs/
 models/
 .env
+
+# Local model, data and deployment artifacts
+.cache/
+归档/
+acl-recovery/
+*.egg-info/
+.env.*
+!.env.example
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.sqlite3
+*.parquet
+*.tar.gz
+*.zip
+data/public/*.jsonl
+*.local.json
+*.local.cmd
