@@ -1,0 +1,78 @@
+{
+  "route": [
+    {
+      "id": "demo-route-1",
+      "number": 1,
+      "title": "文本翻译",
+      "text": "请把“会议明天上午九点开始”翻译成英文。",
+      "expected": "fast",
+      "bucket": "demo"
+    },
+    {
+      "id": "demo-route-2",
+      "number": 2,
+      "title": "代码实现",
+      "text": "用 Python 读取 CSV，按部门合计销售额，跳过空记录并写出结果。",
+      "expected": "standard",
+      "bucket": "demo"
+    },
+    {
+      "id": "demo-route-3",
+      "number": 3,
+      "title": "架构设计",
+      "text": "设计分布式库存扣减方案，协调事务、重复重试、跨机房故障与对账，并给出回归验证方案。",
+      "expected": "strong",
+      "bucket": "demo"
+    },
+    {
+      "id": "demo-route-4",
+      "number": 4,
+      "title": "长背景简单题",
+      "text": "项目支持 SQLite、MySQL 和 PostgreSQL。系统包含缓存、持久化、并发请求处理以及监控。请仅列出三种数据库名称。",
+      "expected": "fast",
+      "bucket": "demo"
+    },
+    {
+      "id": "demo-route-5",
+      "number": 5,
+      "title": "工具调用",
+      "text": "设计日程同步工具的常规输入校验、错误处理和调用步骤。",
+      "expected": "standard",
+      "bucket": "demo"
+    }
+  ],
+  "intent": [
+    {
+      "id": "demo-intent-1",
+      "number": 1,
+      "title": "代码解释",
+      "text": "解释 Python 列表推导式的行为。",
+      "expected": "explain",
+      "bucket": "demo"
+    },
+    {
+      "id": "demo-intent-2",
+      "number": 2,
+      "title": "故障修复",
+      "text": "修复下面程序对空列表取首项时抛出的异常。",
+      "expected": "debug_fix",
+      "bucket": "demo"
+    },
+    {
+      "id": "demo-intent-3",
+      "number": 3,
+      "title": "编写测试",
+      "text": "给这个参数校验函数新增边界条件测试。",
+      "expected": "test",
+      "bucket": "demo"
+    },
+    {
+      "id": "demo-intent-4",
+      "number": 4,
+      "title": "功能开发",
+      "text": "实现一个支持 CSV 导出的新接口。",
+      "expected": "feature",
+      "bucket": "demo"
+    }
+  ]
+}
